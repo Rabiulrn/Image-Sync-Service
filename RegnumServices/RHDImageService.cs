@@ -23,13 +23,17 @@ namespace RegnumServices
                     ConfigSettings settingss = new ConfigSettings();
                     string RHDSource = settingss.configSetting("RHDSource");
                     string RHDDestination = settingss.configSetting("RHDDestination");
+                    string MonthlyDestination = settingss.configSetting("MonthlyDestination");
 
+                    //////////////////////// Plaza_trans_id///////////////////////////
+                    string tableName = settingss.Plaza_Table_Setting("Table_Name");
+                    string Bridge_Name = settingss.Plaza_Table_Setting("Bridge_Name");
+                    int plazaId = Convert.ToInt32(settingss.Plaza_Table_Setting("Plaza_id"));
 
-                    // ImagesMigrationGomoti altran = new ImagesMigrationGomoti();
-                    // await altran.Sync(RHDSource, RHDDestination);
-
-                    ImagesMigrationCharsindur altran = new ImagesMigrationCharsindur();
-                    await altran.Sync(RHDSource, RHDDestination);
+                    ImageAllTransactionV1 imageAll = new ImageAllTransactionV1();
+                    imageAll.Sync(RHDSource, RHDDestination,MonthlyDestination, tableName, plazaId, Bridge_Name);
+                  //  imagealltransaction transidall = new imagealltransaction();
+                  //  transidall.sync(rhdsource, rhddestination, tablename, plazaid, bridge_name);
 
 
                     //  ImagesMigration altran = new ImagesMigration();
@@ -56,19 +60,16 @@ namespace RegnumServices
                 ConfigSettings settingss = new ConfigSettings();
                 string RHDSource = settingss.configSetting("RHDSource");
                 string RHDDestination = settingss.configSetting("RHDDestination");
+                string MonthlyDestination = settingss.configSetting("MonthlyDestination");
+
+                //////////////////////// Plaza_trans_id///////////////////////////
+                string tableName = settingss.Plaza_Table_Setting("Table_Name");
+                string Bridge_Name = settingss.Plaza_Table_Setting("Bridge_Name");
+                int plazaId = Convert.ToInt32(settingss.Plaza_Table_Setting("Plaza_id"));
 
 
-              //  ImagesMigrationGomotiStart altran = new ImagesMigrationGomotiStart();
-               // await altran.Sync(RHDSource, RHDDestination);
-              //  AllImagesMeghnaStart altran = new AllImagesMeghnaStart();
-              //  await altran.Sync(RHDSource, RHDDestination);
-
-                //ImagesMigrationGomotiStart altran = new ImagesMigrationGomotiStart();
-                // altran.Sync(RHDSource, RHDDestination);
-                 // await altran.Sync(RHDSource, RHDDestination);
-
-                AllImagesCharshindurStart altran = new AllImagesCharshindurStart();
-                 altran.Sync(RHDSource, RHDDestination);
+                ImageAllTransactionSrartV1 transIdAll1 = new ImageAllTransactionSrartV1();
+                transIdAll1.Sync(RHDSource, RHDDestination,MonthlyDestination, tableName, plazaId, Bridge_Name);
 
             }
             catch (Exception ex)
